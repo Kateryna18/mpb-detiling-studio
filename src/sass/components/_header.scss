@@ -1,42 +1,393 @@
+// ============================================
+// HEADER - Mobile First Approach
+// ============================================
+
 .header {
     position: absolute;
     top: 0;
+    left: 0;
     right: 0;
     z-index: 100;
     width: 100%;
-}
-.header__container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.header .header__container {
-    padding-top: 25px;
-}
-// .logo {
-// }
-.nav__box {
-    display: flex;
-    gap: 25px;
-}
-.nav__list {
-    display: flex;
-    gap: 15px;
-}
-.nav__link {
-    padding: 15px;
-    display: block;
-    color: $global-text-color;
-    transition: all .4s ease;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    // Чіткий структурований фон
+    background: rgba(33, 33, 33, 0.95);
+    border-bottom: 2px solid $accent-color;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    
+    // Прибираємо градієнтне зникнення
+    mask-image: none;
+    -webkit-mask-image: none;
 }
 
-.nav__link:hover, .nav__link:focus {
-    color: $accent-color;
+.header__container {
+    position: relative;
+    display: flex;
+    flex-direction: row; // Змінюємо на row для розміщення логотипу та бургер-меню
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    padding-left: 180px; // Місце для логотипу (150px + 30px відступ)
+    min-height: auto;
 }
-// .nav__button {
-// }
-// .button {
-// }
+
+// Стилі для логотипу в header
+.header .logo {
+    position: absolute; // Абсолютне позиціонування на всіх екранах
+    left: 20px; // Відступ зліва для мобільних
+    top: 50%;
+    transform: translateY(-47%);
+    z-index: 102;
+    isolation: isolate;
+    mask-image: none;
+    -webkit-mask-image: none;
+    
+    img {
+        display: block;
+        width: 150px; // Менший розмір для мобільних
+        height: auto;
+        max-height: 200px;
+        object-fit: contain;
+        filter: none;
+        -webkit-filter: none;
+    }
+}
+
+// Контейнер для дій (кнопка + бургер-меню)
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px; // Менший gap для компактності
+    z-index: 201;
+    position: relative;
+}
+
+// Мобільна кнопка "Зв'язатись" (показується тільки на мобільних)
+.nav__button-mobile {
+    display: flex; // Flex для центрування іконки
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0;
+    border-radius: 4px;
+    transition: $main-transition;
+    
+    svg {
+        width: 20px;
+        height: 20px;
+        stroke: $global-text-color;
+    }
+    
+    &:hover {
+        background-color: darken($accent-color, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(184, 115, 51, 0.3);
+    }
+    
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(184, 115, 51, 0.2);
+    }
+    
+    // Приховуємо кнопку, коли меню відкрите
+    .nav__box.active ~ .header__actions &,
+    body:has(.nav__box.active) & {
+        display: none;
+    }
+}
+
+// Альтернативний спосіб через клас на body
+body.menu-open .nav__button-mobile {
+    display: none;
+}
+
+// Бургер-меню кнопка
+.burger-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    
+    &:focus {
+        outline: 2px solid $accent-color;
+        outline-offset: 2px;
+    }
+}
+
+.burger-menu__line {
+    width: 100%;
+    height: 3px;
+    background-color: $global-text-color;
+    border-radius: 2px;
+    transition: $main-transition;
+    transform-origin: center;
+}
+
+// Активний стан бургер-меню (перетворення на X)
+.burger-menu.active .burger-menu__line:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+}
+
+.burger-menu.active .burger-menu__line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.burger-menu.active .burger-menu__line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+// Overlay для затемнення фону
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+    z-index: 99; // Нижче за header (100) та меню (102), щоб не перекривати меню
+    
+    &.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+.nav__box {
+    position: fixed;
+    top: 0;
+    right: -100%; // Приховано за замовчуванням на мобільних
+    width: 100%; // На всю ширину екрану
+    height: 100vh;
+    background: rgba(33, 33, 33, 0.98);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Центруємо вміст на мобільних
+    gap: 30px;
+    padding: 80px 30px 30px;
+    z-index: 200; // Значно вище за overlay (99) та header (100), щоб точно бути поверх всього
+    transition: right 0.3s ease-in-out;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    
+    // Відкритий стан меню
+    &.active {
+        right: 0;
+    }
+}
+
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-items: center; // Центруємо список на мобільних
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav__item {
+    width: 100%;
+}
+
+.nav__link {
+    padding: 15px 20px;
+    display: block;
+    color: $global-text-color;
+    transition: $main-transition;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 18px;
+    width: 100%;
+    text-align: center; // Центруємо текст на мобільних
+    border-radius: 4px;
+    
+    &:hover,
+    &:focus {
+        color: $accent-color;
+        background-color: rgba(184, 115, 51, 0.1);
+    }
+}
+
+.nav__button {
+    display: none; // Приховуємо на мобільних (буде всередині меню)
+    width: 100%;
+    padding: 15px 24px;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    transition: $main-transition;
+    margin-top: 10px;
+    
+    &:hover {
+        background-color: darken($accent-color, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(184, 115, 51, 0.3);
+    }
+    
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(184, 115, 51, 0.2);
+    }
+}
+
+// ============================================
+// TABLET (480px+)
+// ============================================
+@media screen and (min-width: 480px) {
+    .header__container {
+        padding: 25px 20px;
+        padding-left: 220px; // Місце для логотипу (180px + 40px відступ)
+    }
+
+    .header .logo {
+        img {
+            width: 180px;
+        }
+    }
+}
+
+// ============================================
+// TABLET LANDSCAPE / SMALL DESKTOP (768px+)
+// Бургер-меню приховується, показується звичайне меню
+// ============================================
+@media screen and (min-width: 768px) {
+    .header__container {
+        padding: 15px 20px;
+        padding-left: 270px; // Місце для логотипу (220≠px + 50px відступ)
+        gap: 30px;
+    }
+
+    .header .logo {
+        left: 0;
+        
+        img {
+            width: 220px;
+        }
+    }
+
+    // Приховуємо мобільну кнопку та бургер-меню на планшетах та більших екранах
+    .header__actions {
+        display: none;
+    }
+
+    .burger-menu {
+        display: none;
+    }
+
+    // Приховуємо overlay на планшетах та більших екранах
+    .menu-overlay {
+        display: none;
+    }
+
+    // Показуємо звичайне меню
+    .nav__box {
+        position: static;
+        right: auto;
+        width: auto;
+        max-width: none;
+        height: auto;
+        background: transparent;
+        backdrop-filter: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 25px;
+        padding: 0;
+        box-shadow: none;
+        overflow: visible;
+        
+        &.active {
+            right: auto;
+        }
+    }
+
+    .nav__list {
+        flex-direction: row;
+        gap: 15px;
+        width: auto;
+        align-items: center;
+    }
+
+    .nav__item {
+        width: auto;
+    }
+
+    .nav__link {
+        padding: 12px 18px;
+        font-size: 18px;
+        width: auto;
+        text-align: center;
+        border-radius: 0;
+        
+        &:hover,
+        &:focus {
+            background-color: transparent;
+        }
+    }
+
+    // Показуємо кнопку всередині меню на планшетах+
+    .nav__button {
+        display: block;
+        width: auto;
+        padding: 15px 30px;
+        font-size: 16px;
+        margin-top: 0;
+        white-space: nowrap;
+    }
+}
+
+// ============================================
+// DESKTOP (1200px+)
+// ============================================
+@media screen and (min-width: 1200px) {
+    .header__container {
+        padding: 25px 16px;
+        padding-left: 300px; // Місце для логотипу (250px + 50px відступ)
+        gap: 40px;
+    }
+
+    .header .logo {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        
+        img {
+            width: 250px;
+            max-height: 200px;
+        }
+    }
+
+    .nav__box {
+        margin-left: auto; // Відсуваємо меню вправо
+        gap: 30px;
+    }
+
+    .nav__link {
+        padding: 15px;
+        font-size: 20px;
+    }
+
+    .nav__button {
+        padding: 15px 35px;
+        font-size: 16px;
+    }
+}
+
+// ============================================
+// LEGACY STYLES (для сумісності)
+// ============================================
 .gecor-figure {
     position: absolute;
     top: 0;

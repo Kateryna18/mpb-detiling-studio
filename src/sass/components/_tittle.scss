@@ -1,18 +1,108 @@
 .tittle {
-    display: block;
-    margin-bottom: 20px;
-    font-size: 22px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    font-weight: 600;
     line-height: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    
+    // Адаптивні розміри для планшетів
+    @media (max-width: 768px) {
+        font-size: 28px;
+        margin-bottom: 25px;
+        letter-spacing: 1.5px;
+    }
+    
+    // Адаптивні розміри для мобільних
+    @media (max-width: 480px) {
+        font-size: 22px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
 }
 
 .tittle::after {
     content: "";
-    display: inline-block;
-    height: 2px;
-    width: 100px;
+    flex: 1;
+    height: 3px;
     margin-left: 15px;
     background-color: $accent-color;
-    vertical-align: middle;
+    min-width: 30px;
+    
+    // Адаптивні розміри для планшетів
+    @media (max-width: 768px) {
+        height: 2px;
+        margin-left: 12px;
+        min-width: 25px;
+    }
+    
+    // Адаптивні розміри для мобільних
+    @media (max-width: 480px) {
+        height: 2px;
+        margin-left: 10px;
+        min-width: 20px;
+    }
+}
+
+// Заголовки секцій (центровані, з двома лініями) — однаковий шрифт і стилі на всіх екранах
+.services__tittle.tittle,
+.steps__tittle.tittle,
+.faqs__tittle.tittle,
+.price__tittle.tittle,
+.map__tittle.tittle,
+.reviews .tittle,
+.about__header .tittle,
+.about__content-box .tittle {
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    text-align: center;
+    white-space: normal;
+    color: $global-text-color;
+    margin-bottom: 30px;
+
+    @media (max-width: 768px) {
+        margin-bottom: 25px;
+    }
+
+    @media (max-width: 480px) {
+        margin-bottom: 20px;
+        padding: 0 15px;
+    }
+
+    &::before {
+        content: "";
+        flex: 1;
+        height: 3px;
+        margin-right: 15px;
+        background-color: $accent-color;
+        min-width: 30px;
+
+        @media (max-width: 768px) {
+            height: 2px;
+            margin-right: 12px;
+            min-width: 25px;
+        }
+
+        @media (max-width: 480px) {
+            height: 2px;
+            margin-right: 10px;
+            min-width: 20px;
+        }
+    }
+
+    &::after {
+        margin-left: 15px;
+
+        @media (max-width: 768px) {
+            margin-left: 12px;
+        }
+
+        @media (max-width: 480px) {
+            margin-left: 10px;
+        }
+    }
 }
 
 .subtitle {
@@ -29,4 +119,33 @@
     font-size: 16px;
     font-weight: 400;
     line-height: 1.4em;
+    color: $global-text-color;
+
+    @media (max-width: 768px) {
+        font-size: 16px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 15px;
+    }
+}
+
+// Описові тексти в секціях — однаковий шрифт і стилі на всіх екранах
+.about__header .description,
+.about__content-box .description,
+.price__description,
+.services__box-description {
+    font-family: $second-font-family;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4em;
+    color: $global-text-color;
+
+    @media (max-width: 768px) {
+        font-size: 16px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 15px;
+    }
 }

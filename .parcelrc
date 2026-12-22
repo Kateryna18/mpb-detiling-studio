@@ -2,6 +2,10 @@
   "extends": [
     "@parcel/config-default"
   ],
+  "transformers": {
+    "*.{png,PNG,jpg,jpeg,JPG,JPEG}": ["@parcel/transformer-raw"],
+    "*.{gif,GIF,webp,WEBP}": ["@parcel/transformer-image"]
+  },
   "reporters": [
     "...",
     "parcel-reporter-clean-dist"

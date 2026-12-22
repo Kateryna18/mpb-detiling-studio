@@ -1,0 +1,184 @@
+// Модальне вікно для зв'язку
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    
+    &.modal--active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.modal {
+    position: relative;
+    background-color: $global-color;
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s ease;
+    border: 2px solid rgba(184, 115, 51, 0.3);
+    
+    .modal-overlay.modal--active & {
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: $global-text-color;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: $main-transition;
+    z-index: 10;
+    
+    &:hover {
+        background-color: rgba(184, 115, 51, 0.2);
+        color: $accent-color;
+        transform: rotate(90deg);
+    }
+    
+    svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.modal__title {
+    font-size: 28px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $global-text-color;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.modal__subtitle {
+    font-family: $second-font-family;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.modal__context {
+    margin: 0 0 24px;
+    padding: 12px 14px;
+    border: 1px solid rgba(184, 115, 51, 0.4);
+    border-radius: 8px;
+    background-color: rgba(184, 115, 51, 0.12);
+    font-family: $info-font-family;
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+    color: $global-text-color;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.modal__contact-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    text-decoration: none;
+    color: $global-text-color;
+    transition: $main-transition;
+    
+    &:hover {
+        background-color: rgba(184, 115, 51, 0.15);
+        border-color: $accent-color;
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(184, 115, 51, 0.2);
+    }
+}
+
+.modal__contact-icon {
+    flex-shrink: 0;
+    color: $accent-color;
+    width: 40px;
+    height: 40px;
+}
+
+.modal__contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.modal__contact-label {
+    font-family: $second-font-family;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.modal__contact-value {
+    font-size: 18px;
+    font-weight: 500;
+    color: $global-text-color;
+}
+
+// Адаптивні стилі
+@media (max-width: 768px) {
+    .modal {
+        padding: 30px 20px;
+        max-width: 95%;
+    }
+    
+    .modal__title {
+        font-size: 24px;
+    }
+    
+    .modal__contact-item {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .modal__contact-icon {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .modal__contact-value {
+        font-size: 16px;
+    }
+}
+

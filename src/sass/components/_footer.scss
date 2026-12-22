@@ -3,19 +3,49 @@
 }
 .footer__container {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch; // Розтягуємо всі блоки на всю висоту
     justify-content: space-between;
     padding-top: 50px;
     padding-bottom: 50px;
+    
+    // Перший блок з логотипом та соціальними мережами
+    > div:first-child {
+        position: relative;
+        padding-left: 120px; // Місце для логотипу (100px + 20px відступ)
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: space-between; // Розподіляємо контент між верхом і низом
+    }
+    
+    // Блок з соціальними мережами - відсуваємо вниз
+    > div:first-child > div:last-child {
+        margin-top: auto; // Відсуваємо до низу
+    }
 }
-.logo {
-    display: block;
-    margin-bottom: 23px;
+
+// Стилі для логотипу в футері
+.footer .logo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translateY(-35%) translateX(41%);
+    z-index: 10;
+    margin-bottom: 0;
+    
+    img {
+        display: block;
+        width: 200px;
+        height: 200px;
+        // max-height: 100px;
+        object-fit: contain;
+    }
 }
 .socials-link__list {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 7px;
+    z-index: 20;
 }
 .socials-link__item {
     width: 35px;
@@ -25,7 +55,7 @@
     transition: all .4s ease;
 }
 .socials-link__item:hover, .socials-link__item:focus {
-    background-color: #7b2113;
+    background-color: darken($accent-color, 10%); // Темніший відтінок акцентного кольору
 }
 .socials-link {
     display: flex;
@@ -45,6 +75,9 @@
     line-height: 1.2em;
 }
 .footer__list-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 .footer__item {
 }
@@ -66,4 +99,245 @@
     line-height: 1.4em;
     font-weight: 400;
     color: #909090;
+    white-space: nowrap; // Заборона переносу тексту
+}
+
+// Адаптивні стилі для footer
+@media (max-width: 768px) {
+    .footer__container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+        
+        > div:first-child {
+            padding-left: 0;
+            width: 100%;
+            gap: 20px;
+            order: 2; // Логотип та соціальні мережі йдуть другими (знизу)
+        }
+    }
+    
+    .footer .logo {
+        position: static;
+        transform: none;
+        margin-bottom: 0;
+        display: block;
+        width: 100%;
+        text-align: center;
+        
+        img {
+            width: 150px;
+            height: 150px;
+            max-height: 150px;
+            display: inline-block;
+        }
+    }
+    
+    .socials-link__list {
+        justify-content: flex-start;
+    }
+    
+    // Розташовуємо блоки контактів та графіку в рядок
+    .footer__info-wrapper {
+        display: flex;
+        gap: 20px;
+        width: 100%;
+        order: 1; // Контакти та графік роботи йдуть першими (зверху)
+    }
+    
+    .footer__info-block {
+        flex: 1;
+    }
+    
+    .footer__tittle {
+        font-size: 18px;
+    }
+    
+    .footer__link-tel {
+        font-size: 15px;
+    }
+    
+    .footer__timetable {
+        font-size: 15px;
+        white-space: nowrap; // Заборона переносу тексту на планшетах
+    }
+}
+
+@media (max-width: 480px) {
+    .footer__container {
+        padding-top: 30px;
+        padding-bottom: 30px;
+        gap: 25px;
+        
+        > div:first-child {
+            width: 100%;
+            gap: 15px;
+            order: 2; // Логотип та соціальні мережі йдуть другими (знизу)
+        }
+    }
+    
+    .footer .logo {
+        img {
+            width: 170px;
+            height: 170px;
+            max-height: 170px;
+        }
+    }
+    
+    .socials-link__list {
+        gap: 5px;
+        justify-content: flex-start;
+    }
+    
+    .socials-link__item {
+        width: 32px;
+        height: 32px;
+    }
+    
+    // Зберігаємо горизонтальне розташування і на мобільних
+    .footer__info-wrapper {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+        order: 1; // Контакти та графік роботи йдуть першими (зверху)
+    }
+    
+    .footer__info-block {
+        flex: 1;
+    }
+    
+    .footer__tittle {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+    
+    .footer__link-tel {
+        font-size: 14px;
+    }
+    
+    .footer__timetable {
+        font-size: 14px;
+        white-space: nowrap; // Заборона переносу тексту на мобільних
+    }
+}
+
+// Адаптивні стилі для планшетів у ландшафті та десктопів
+@media (min-width: 769px) {
+    .footer__container {
+        // Повертаємо оригінальний порядок для великих екранів
+        > div:first-child {
+            flex-direction: column; // Виправляємо column-reverse на великих екранах
+            order: unset; // Скидаємо order
+        }
+    }
+    
+    // Блок з контактами та графіком на великих екранах йде горизонтально
+    .footer__info-wrapper {
+        display: flex; // Залишаємо flex для горизонтального розташування
+        gap: 40px; // Відступ між блоками
+        order: unset; // Скидаємо order
+        justify-content: center; // Центруємо блоки по горизонталі
+        width: 100%; // Займаємо всю ширину
+    }
+    
+    .footer__info-block {
+        flex: 0 1 auto; // Займаємо тільки необхідний простір
+        margin-bottom: 0; // Прибираємо вертикальні відступи
+        min-width: 0; // Дозволяє flex-елементам стискатися менше свого контенту
+        overflow: visible; // Дозволяє контенту виходити за межі при потребі
+    }
+}
+
+// Стилі для середніх десктопів (1024px+)
+@media (min-width: 1024px) {
+    .footer__container {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+    
+    .footer .logo {
+        img {
+            width: 220px;
+            height: 220px;
+        }
+    }
+    
+    .footer__tittle {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+    
+    .footer__link-tel {
+        font-size: 18px;
+    }
+    
+    .footer__timetable {
+        font-size: 18px;
+        white-space: nowrap; // Заборона переносу тексту на середніх десктопах
+    }
+    
+    .socials-link__item {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .socials-link__list {
+        gap: 10px;
+    }
+    
+    .footer__info-wrapper {
+        gap: 50px; // Збільшуємо відступ між блоками на середніх екранах
+        justify-content: center; // Центруємо блоки
+    }
+}
+
+// Стилі для великих десктопів (1200px+)
+@media (min-width: 1200px) {
+    .footer__container {
+        padding-top: 70px;
+        padding-bottom: 70px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    .footer .logo {
+        img {
+            width: 250px;
+            height: 250px;
+        }
+    }
+    
+    .footer__tittle {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    
+    .footer__link-tel {
+        font-size: 20px;
+    }
+    
+    .footer__timetable {
+        font-size: 20px;
+        white-space: nowrap; // Заборона переносу тексту на великих десктопах
+    }
+    
+    .socials-link__item {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .socials-link__list {
+        gap: 12px;
+    }
+    
+    .footer__info-wrapper {
+        gap: 60px; // Максимальний відступ між блоками на великих екранах
+        justify-content: center; // Центруємо блоки
+    }
+    
+    .footer__info-block {
+        margin-bottom: 0; // Прибираємо вертикальні відступи
+    }
 }

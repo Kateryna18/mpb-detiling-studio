@@ -1,55 +1,140 @@
 .faqs {
-    padding-top: 100px;
-    padding-bottom: 100px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: $global-color;
 
-    background-color: black;
+    @media (min-width: 480px) {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    @media (min-width: 768px) {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    @media (min-width: 1200px) {
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
 }
 
 .faqs__container {
-    display: flex;
-    gap: 40px;
+    max-width: 100%;
 }
-.faqs__box-decor {
-    width: 40%;
-}
-.faqs__img {
-}
+
 .faqs__box-content {
+    width: 100%;
 }
-.faqs__description {
-    font-family: $second-font-family;
-    font-size: 20px;
-    font-weight: 600;
+
+.faqs__tittle.tittle {
+    margin-bottom: 10px;
+
+    @media (max-width: 768px) {
+        margin-bottom: 8px;
+    }
 }
-.faqs__tittle {
-    font-size: 48px;
-    font-weight: 600;
+
+.faqs__intro {
+    margin: 0 auto 24px auto;
+    max-width: 50em;
+    text-align: center;
+    font-family: $info-font-family;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.55;
+    color: $global-text-color;
+
+    @media (min-width: 480px) {
+        margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+        margin-bottom: 32px;
+    }
+
+    @media (max-width: 480px) {
+        font-size: 15px;
+    }
 }
+
+.faqs__intro-accent {
+    margin-bottom: 0;
+    color: $accent-color;
+    font-weight: 400;
+}
+
+// Стилі .faqs__tittle — у _tittle.scss (спільні для всіх заголовків секцій)
 .questions {
+    width: 100%;
 }
+
 .questions__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
+
 .questions__item {
     position: relative;
     margin-bottom: 10px;
-    padding: 15px 50px 15px 30px;
-    border-radius: 30px 30px 30px 30px;
-    border: 1px solid #6e6b6b71;
-    background-color: #6e6b6b71;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(110, 107, 107, 0.45);
+    background-color: rgba(110, 107, 107, 0.45);
+    overflow: hidden;
+    transition: all 0.3s ease;
 
+    @media (min-width: 768px) {
+        border-radius: 20px;
+    }
 
+    @media (min-width: 1200px) {
+        border-radius: 30px;
+    }
+
+    &:hover {
+        border-color: rgba(184, 115, 51, 0.5);
+        background-color: rgba(110, 107, 107, 0.85);
+    }
+
+    &.questions__item--active {
+        border-color: $accent-color;
+        background-color: rgba(110, 107, 107, 0.9);
+    }
 }
 
 .questions__item:last-child {
     margin-bottom: 0;
 }
+
+.faqs .section-cta {
+    margin-top: 44px;
+}
+.questions__item-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 44px 12px 16px;
+    cursor: pointer;
+
+    @media (min-width: 480px) {
+        padding: 14px 48px 14px 24px;
+    }
+
+    @media (min-width: 768px) {
+        padding: 15px 50px 15px 30px;
+    }
+}
+
 .faqs__item-button {
     position: absolute;
     height: 100%;
     top: 50%;
     right: 0;
     transform: translate(0, -50%);
-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -58,13 +143,70 @@
     background-color: transparent;
     border: none;
     cursor: pointer;
+    transition: transform 0.3s ease;
+    
+    // Обертаємо стрілку при відкритті
+    .questions__item--active & {
+        transform: translate(0, -50%) rotate(180deg);
+    }
 }
+
 .faqs__item-button-icon {
     fill: $accent-color;
+    transition: fill 0.3s ease;
+    
+    .faqs__item-button:hover & {
+        fill: lighten($accent-color, 10%);
+    }
 }
+
 .questions__item-faq {
     font-family: $second-font-family;
-font-size: 16px;
-font-weight: 400;
-line-height: 1.4em;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4em;
+    margin: 0;
+    flex: 1;
+    color: $global-text-color;
+
+    @media (min-width: 480px) {
+        font-size: 15px;
+    }
+
+    @media (min-width: 768px) {
+        font-size: 16px;
+    }
+}
+
+.questions__item-answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.3s ease 0.1s,
+                padding 0.3s ease;
+    padding: 0 16px;
+
+    @media (min-width: 480px) {
+        padding: 0 24px;
+    }
+
+    @media (min-width: 768px) {
+        padding: 0 30px;
+    }
+
+    p {
+        font-family: $second-font-family;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.6em;
+        color: rgba(255, 255, 255, 0.85);
+        margin: 0;
+        padding: 0 0 16px 0;
+
+        @media (min-width: 480px) {
+            font-size: 15px;
+            padding: 0 0 20px 0;
+        }
+    }
 }

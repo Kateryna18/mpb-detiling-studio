@@ -1,35 +1,337 @@
+// Секція "Чому TENET?" — єдиний візуальний ритм
 .about {
-    padding-top: 100px;
-    padding-bottom: 100px;
-}
-.about .about__container {
-    // outline: 5px solid tomato;
-    display: flex;
-    gap: 20px;
-}
-// .about__features-list {
-// }
-// .about__features-item {
-// }
-// .about__features-icon {
-// }
-// .about__features-text {
-// }
-// .about__content-box { 
-//     width: 55%;  
-// }
-// .about__tittle {
-// }
-// .about__subtitle {
-// }
-// .about__description {
-// }
-// .about_button {
-// }
-.about__img-box {
-    min-width: 50%;
+    padding-top: 56px;
+    padding-bottom: 56px;
+
+    @media (min-width: 768px) {
+        padding-top: 88px;
+        padding-bottom: 88px;
+    }
+
+    @media (min-width: 1200px) {
+        padding-top: 110px;
+        padding-bottom: 110px;
+    }
 }
 
-.about__img-box img{
-    margin-bottom: 20px;
+.about .about__container {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    align-items: stretch;
+
+    @media (min-width: 768px) {
+        gap: 64px;
+    }
+
+    @media (min-width: 1200px) {
+        gap: 72px;
+    }
+}
+
+// --- Header ---
+.about__header {
+    text-align: center;
+    max-width: 920px;
+    margin: 0 auto;
+
+    .tittle {
+        margin-bottom: 18px;
+    }
+
+    .subtitle {
+        display: block;
+        margin: 0 auto;
+        max-width: 36em;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 24px;
+        font-weight: 400;
+        letter-spacing: normal;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.9);
+
+        @media (max-width: 1060px) {
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            font-size: 16px;
+        }
+
+        @media (max-width: 480px) {
+            font-size: 15px;
+        }
+    }
+}
+
+// --- Works showcase ---
+.about__works {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+
+    @media (min-width: 768px) {
+        gap: 36px;
+    }
+}
+
+.about__works-intro {
+    text-align: center;
+    max-width: 560px;
+}
+
+.about__eyebrow {
+    margin: 0 0 10px;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: $accent-color;
+}
+
+.about__works-title {
+    margin: 0 0 12px;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: $global-text-color;
+}
+
+.about__works-text {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.about__img-box {
+    position: relative;
+    width: 100%;
+    padding: 20px 0 8px;
+
+    // М'яке мідне світіння під каруселлю
+    &::before {
+        content: '';
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 18%;
+        height: 40%;
+        background: radial-gradient(
+            ellipse at center,
+            rgba(184, 115, 51, 0.18) 0%,
+            rgba(184, 115, 51, 0) 70%
+        );
+        pointer-events: none;
+        z-index: 0;
+    }
+}
+
+.about__img-box .swiper,
+.about__swiper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    overflow: hidden;
+    padding-bottom: 8px;
+
+    @media (min-width: 480px) {
+        max-width: 560px;
+    }
+
+    @media (min-width: 768px) {
+        max-width: 1000px;
+    }
+}
+
+.about__img-box .swiper-slide {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+
+    @media (min-width: 768px) {
+        width: 280px;
+    }
+}
+
+.about__img-box .swiper-slide img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 240px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+
+    @media (min-width: 480px) {
+        max-height: 260px;
+    }
+
+    @media (min-width: 768px) {
+        max-height: 300px;
+    }
+
+    @media (min-width: 1200px) {
+        max-height: 340px;
+    }
+}
+
+.about__img-box .swiper-slide-active img {
+    border-color: rgba(184, 115, 51, 0.45);
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.4),
+        0 0 24px rgba(184, 115, 51, 0.15);
+}
+
+.about__swiper-pagination.swiper-pagination {
+    margin-top: 18px;
+}
+
+.about__works-cta {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.about__works-button {
+    min-width: 260px;
+}
+
+// --- Reasons ---
+.about__reasons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.about__reason {
+    position: relative;
+    overflow: hidden;
+    padding: 36px 24px 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    isolation: isolate;
+
+    @media (min-width: 768px) {
+        padding: 48px 40px 44px;
+
+        &:nth-child(odd) {
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    @media (min-width: 1200px) {
+        padding: 56px 48px 52px;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: $accent-color;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.45s ease;
+        z-index: 2;
+    }
+
+    &:hover::after,
+    &:focus-within::after {
+        transform: scaleY(1);
+    }
+
+    &:hover .about__reason-index,
+    &:focus-within .about__reason-index {
+        color: rgba(184, 115, 51, 0.28);
+        transform: translateY(-6px);
+    }
+
+    &:hover .about__reason-title,
+    &:focus-within .about__reason-title {
+        color: lighten($accent-color, 12%);
+    }
+}
+
+.about__reason-index {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    z-index: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+    transition: color 0.45s ease, transform 0.45s ease;
+    user-select: none;
+
+    @media (min-width: 768px) {
+        right: 20px;
+        top: 12px;
+    }
+}
+
+.about__reason-body {
+    position: relative;
+    z-index: 1;
+    max-width: 28em;
+}
+
+.about__reason-title {
+    margin: 0 0 10px;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: $global-text-color;
+    transition: color 0.35s ease;
+
+    @media (min-width: 768px) {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    @media (min-width: 1200px) {
+        font-size: 28px;
+    }
+}
+
+.about__reason-text {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.68);
+
+    @media (min-width: 768px) {
+        font-size: 16px;
+    }
 }

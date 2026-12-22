@@ -4,8 +4,15 @@
   "description": "",
   "homepage": "https://Kateryna18.github.io/mpb-detiling-studio",
   "scripts": {
-    "start": "parcel src/*.html",
-    "build": "parcel build src/*.html --public-url /mpb-detiling-studio/"
+    "start": "parcel src/*.html --port 1234",
+    "dev": "parcel src/*.html --port 1234",
+    "stop": "lsof -ti:1234 | xargs kill -9 2>/dev/null || pkill -f 'parcel src' || echo 'Сервер не запущено'",
+    "restart": "npm run stop && sleep 1 && npm start",
+    "clean:cache": "rm -rf .parcel-cache",
+    "build": "parcel build src/*.html --public-url ./ && node -e \"require('fs').writeFileSync('dist/.nojekyll','')\" && node scripts/generate-sitemap.js && cp src/robots.txt dist/",
+    "preview": "npm run build && npx --yes serve dist -l 4173",
+    "build:gh-pages": "parcel build src/*.html --public-url /mpb-detiling-studio/",
+    "build:fresh": "npm run clean:cache && npm run build"
   },
   "repository": {
     "type": "git",
